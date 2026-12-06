@@ -53,9 +53,13 @@ The following files are used for the next step.
     - `ch4_hr.dat.cw`: *Closest Wannier Hamiltonian matrix elements in real-space $H(R)$ (in this case, $H(0)$)*
     - `ch4_hr_R_dep.dat.cw`: *Bond length ||R|| (the 2-norm of lattice vector) dependence of the Frobenius norm of the Hamiltonian*
     - `ch4_nr.dat.cw`: *Closest Wannier electronic density matrix elements in real-space $n(R)$*
+    - `ch4_nr_R_dep.dat.cw`: *Bond length ||R|| dependence of the Frobenius norm of the electronic density matrix*
     - `ch4/`
         - `ch4_hr_sym.dat.cw`: *Symmetry-adapted Closest Wannier Hamiltonian matrix elements in real-space*
+        - `ch4_hr_nonortho_sym.dat.cw`: *Symmetry-adapted Closest Wannier Hamiltonian matrix elements in real-space, in the non-orthogonalized basis*
+        - `ch4_nr_sym.dat.cw`: *Symmetry-adapted Closest Wannier electronic density matrix elements in real-space*
         - `ch4_z.dat.cw`: *The expansion coefficients of the Hamiltonian matrix expressed by a linear combination of SAMBs*
+        - `ch4_z_nonortho.dat.cw`: *The expansion coefficients of the Hamiltonian matrix in the non-orthogonalized basis expressed by a linear combination of SAMBs*
         - `ch4_s.dat.cw`: *The expansion coefficients of the Overlap matrix expressed by a linear combination of SAMBs*
         - `ch4_n.dat.cw`: *The expansion coefficients of the Electronic density matrix expressed by a linear combination of SAMBs.*
 

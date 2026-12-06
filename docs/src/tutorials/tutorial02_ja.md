@@ -125,6 +125,7 @@ orphan: true
     - `graphene_hr.dat.cw`： *実空間の Closest Wannier ハミルトニアンの行列要素 $H(R)$*
     - `graphene_hr_R_dep.dat.cw`： *ハミルトニアンのフロベニウスノルムの、ボンドの長さ ||R||（格子ベクトルの 2 ノルム）への依存性と、指数関数のフィット $||H(R)|| = ||H(0)|| \exp(-||R||/\tau)$ で定義した減衰長 $\tau$ [Å]*
     - `graphene_nr.dat.cw`： *実空間の Closest Wannier の電子密度行列の要素 $n(R)$*
+    - `graphene_nr_R_dep.dat.cw`： *電子密度行列のフロベニウスノルムの結合長 ||R|| 依存性*
     - `graphene.amn.cw`： *窓関数を適用した、ブロッホ状態の試行軌道への射影（`write_windowed_amn = true` のとき）*
     - `graphene_band.txt`： Closest Wannier 強束縛模型のバンド分散のデータ。
     - `graphene_band_detail.txt`： 軌道の寄与を含む、Closest Wannier 強束縛模型のバンド分散のデータ。
@@ -134,7 +135,10 @@ orphan: true
     - `graphene_band_detail.pdf(eps)`： *DFT と Closest Wannier のバンドの比較*
     - `graphene/`
         - `graphene_hr_sym.dat.cw`： *実空間の、対称性に適合した Closest Wannier ハミルトニアンの行列要素*
+        - `graphene_hr_nonortho_sym.dat.cw`： *実空間の、対称性に適合した Closest Wannier ハミルトニアンの行列要素（直交化していない基底）*
+        - `graphene_nr_sym.dat.cw`： *実空間の、対称性に適合した Closest Wannier の電子密度行列の要素*
         - `graphene_z.dat.cw`： *ハミルトニアン行列を SAMB の線形結合で表したときの展開係数*
+        - `graphene_z_nonortho.dat.cw`： *直交化していない基底でのハミルトニアン行列を SAMB の線形結合で表したときの展開係数*
         - `graphene_s.dat.cw`： *重なり行列を SAMB の線形結合で表したときの展開係数*
         - `graphene_n.dat.cw`： *電子密度行列を SAMB の線形結合で表したときの展開係数*
         - `graphene_band.txt`： 対称性に適合した Closest Wannier 強束縛模型のバンド分散のデータ。

@@ -139,6 +139,7 @@ The following files are used for the next step.
     - `graphene_hr.dat.cw`: *Closest Wannier Hamiltonian matrix elements in real-space $H(R)$*
     - `graphene_hr_R_dep.dat.cw`: *Bond length ||R|| (the 2-norm of lattice vector) dependence of the Frobenius norm of the Hamiltonian and the decay length $\tau$ [Ang] defined by Exponential-form fitting $||H(R)|| = ||H(0)|| \exp(-||R||/\tau)$.*
     - `graphene_nr.dat.cw`: *Closest Wannier electronic density matrix elements in real-space $n(R)$*
+    - `graphene_nr_R_dep.dat.cw`: *Bond length ||R|| dependence of the Frobenius norm of the electronic density matrix*
     - `graphene.amn.cw`: *The projections of the Bloch states onto the trial orbitals with the window function applied (with `write_windowed_amn = true`)*
     - `graphene_band.txt` : band dispersion data of the Closest Wannier tight-binding model.
     - `graphene_band_detail.txt` : band dispersion data of the Closest Wannier tight-binding model including orbital contributions.
@@ -148,7 +149,10 @@ The following files are used for the next step.
     - `graphene_band_detail.pdf(eps)` : *Comparison between DFT and Closest Wannier bands*
     - `graphene/`
         - `graphene_hr_sym.dat.cw`: *Symmetry-adapted Closest Wannier Hamiltonian matrix elements in real-space*
+        - `graphene_hr_nonortho_sym.dat.cw`: *Symmetry-adapted Closest Wannier Hamiltonian matrix elements in real-space, in the non-orthogonalized basis*
+        - `graphene_nr_sym.dat.cw`: *Symmetry-adapted Closest Wannier electronic density matrix elements in real-space*
         - `graphene_z.dat.cw`: *The expansion coefficients of the Hamiltonian matrix expressed by a linear combination of SAMBs*
+        - `graphene_z_nonortho.dat.cw`: *The expansion coefficients of the Hamiltonian matrix in the non-orthogonalized basis expressed by a linear combination of SAMBs*
         - `graphene_s.dat.cw`: *The expansion coefficients of the Overlap matrix expressed by a linear combination of SAMBs*
         - `graphene_n.dat.cw`: *The expansion coefficients of the Electronic density matrix expressed by a linear combination of SAMBs.*
         - `graphene_band.txt` : band dispersion data of the symmetry-adapted Closest Wannier tight-binding model.
