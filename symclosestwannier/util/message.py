@@ -1,6 +1,7 @@
 import datetime
 import os
 
+from symclosestwannier import __version__
 from symclosestwannier.util.header import cwin_info
 
 
@@ -56,7 +57,7 @@ def cw_open_msg():
              |     The SymClosestWannier Developer Group and     |
              |        individual contributors                    |
              |                                                   |
-             |         Release: 2.0.7     15th April  2026       |
+             |         Release: {__version__:<33}|
              |                                                   |
              | This program is free software; you can            |
              | redistribute it and/or modify it under the terms  |

@@ -44,28 +44,30 @@ def output_cohp(
     **kwargs,
 ):
     """
-    output density of states (DOS).
+    output crystal orbital Hamilton population (COHP).
 
     Args:
         outdir (str): input and output files are found in this directory.
         filename (str): file name.
         Hr (ndarray): Hamiltonian matrix in real space.
-        kpoints,
+        Ek (ndarray): eigenvalues at each k point.
+        Uk (ndarray): eigenvectors at each k point.
+        kpoints (ndarray): k points (crystal coordinate).
         irvec (ndarray, optional): irreducible R vectors (crystal coordinate, [[n1,n2,n3]], nj: integer).
         ndegen (ndarray, optional): number of degeneracy at each R.
-        atoms_frac,
-        nw2n,
-        nw2l,
-        nw2m,
-        nw2r,
-        nw2s,
+        atoms_frac (dict): atomic positions (crystal coordinate).
+        nw2n (list): atom index of each orbital.
+        nw2l (list): l of each orbital.
+        nw2m (list): m of each orbital.
+        nw2r (list): radial index of each orbital.
+        nw2s (list): spin of each orbital.
         A (list/ndarray): real lattice vectors, A = [a1,a2,a3] (list), [[[1,0,0], [0,1,0], [0,0,1]]].
         ef (float, optional): fermi energy, [0.0].
         ef_shift (float, optional): fermi energy shift for plot, [0.0].
         cohp_num_fermi (int, optional): number of fermi energies (int), [50].
-        cohp_smr_en_width (float): Energy width for the smearing function for the DOS (The units are [eV]) (flaot), [0.001].
-        cohp_emax (float, optional): maximun energy to be calculated.
-        cohp_emin (float, optional): minimun energy to be calculated.
+        cohp_smr_en_width (float): Energy width for the smearing function for the DOS (The units are [eV]) (float), [0.001].
+        cohp_emax (float, optional): maximum energy to be calculated.
+        cohp_emin (float, optional): minimum energy to be calculated.
         cohp_bond_length_max (float, optional): maximum bond length (ang) to be calculated.
         cohp_bond_length_min (float, optional): minimum bond length (ang) to be calculated.
         kwargs (dict, optional): key words for generate_cohp_gnuplot.
