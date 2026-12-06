@@ -51,7 +51,7 @@ Example standard output for [graphene](https://github.com/CMT-MU/SymClosestWanni
              |     The SymClosestWannier Developer Group and     |
              |        individual contributors                    |
              |                                                   |
-             |         Release: 2.0.7     15th April  2026       |
+             |         Release: 2.1.8                            |
              |                                                   |
              | This program is free software; you can            |
              | redistribute it and/or modify it under the terms  |

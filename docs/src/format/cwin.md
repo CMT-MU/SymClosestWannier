@@ -2,9 +2,10 @@
 
 A Japanese version is [here](cwin_ja.md).
 
-- For execution use: pw2cw seedname
+- For execution use: pw2cw seedname (and postcw seedname for the post-processing)
   - SEEDNAME is required: the code reads its input from seedname.cwin.
       One can also equivalently provide the string seedname.cwin instead of seedname.
+  - Options (SEEDNAME is not needed with them): `-i` (`--input`) shows the input format, `-v` (`--version`) shows the version.
 
 - input parameters in seedname.cwin (same format as seedname.win) [default]
   - restart           : the restart position 'cw'/'w90' (str), ["cw"].

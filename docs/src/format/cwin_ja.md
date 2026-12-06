@@ -6,9 +6,10 @@ orphan: true
 
 英語版は[こちら](cwin.md)です。
 
-- 実行方法：pw2cw seedname
+- 実行方法：pw2cw seedname（後処理は postcw seedname）
   - SEEDNAME は必須です。入力は seedname.cwin から読みます。
       seedname の代わりに、文字列 seedname.cwin を与えても同じです。
+  - オプション（このときは SEEDNAME は不要）：`-i`（`--input`）で入力の書式を、`-v`（`--version`）でバージョンを表示します。
 
 - seedname.cwin の入力パラメータ（seedname.win と同じ形式）[既定値]
   - restart           : 再開の位置 'cw'/'w90' (str), ["cw"].

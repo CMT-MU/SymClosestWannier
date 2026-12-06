@@ -53,9 +53,13 @@ orphan: true
     - `ch4_hr.dat.cw`： *実空間の Closest Wannier ハミルトニアンの行列要素 $H(R)$（この場合は $H(0)$）*
     - `ch4_hr_R_dep.dat.cw`： *ハミルトニアンのフロベニウスノルムの、ボンドの長さ ||R||（格子ベクトルの 2 ノルム）への依存性*
     - `ch4_nr.dat.cw`： *実空間の Closest Wannier の電子密度行列の要素 $n(R)$*
+    - `ch4_nr_R_dep.dat.cw`： *電子密度行列のフロベニウスノルムの結合長 ||R|| 依存性*
     - `ch4/`
         - `ch4_hr_sym.dat.cw`： *実空間の、対称性に適合した Closest Wannier ハミルトニアンの行列要素*
+        - `ch4_hr_nonortho_sym.dat.cw`： *実空間の、対称性に適合した Closest Wannier ハミルトニアンの行列要素（直交化していない基底）*
+        - `ch4_nr_sym.dat.cw`： *実空間の、対称性に適合した Closest Wannier の電子密度行列の要素*
         - `ch4_z.dat.cw`： *ハミルトニアン行列を SAMB の線形結合で表したときの展開係数*
+        - `ch4_z_nonortho.dat.cw`： *直交化していない基底でのハミルトニアン行列を SAMB の線形結合で表したときの展開係数*
         - `ch4_s.dat.cw`： *重なり行列を SAMB の線形結合で表したときの展開係数*
         - `ch4_n.dat.cw`： *電子密度行列を SAMB の線形結合で表したときの展開係数*
 
