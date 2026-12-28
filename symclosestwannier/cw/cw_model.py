@@ -708,6 +708,7 @@ class CWModel(dict):
 
         ket_samb = ket_samb_list(self._cwi._mm)
         ket_amn = self._cwi.get("ket_amn", ket_samb)
+        self._samb_info["ket"] = ket_samb
 
         ###
 
