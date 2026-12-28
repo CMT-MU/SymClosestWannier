@@ -2,11 +2,19 @@
 postcw (analyzer) on the graphene_pz example, which has no seedname.mmn: the tight-binding optical conductivity.
 """
 
+import os
+import shutil
+
 import numpy as np
+import pytest
 
 from symclosestwannier.analyzer.analyzer import analyzer
 from symclosestwannier.cw.cw_creator import cw_creator
 from symclosestwannier.cw.cw_info import _needs_mmn, _needs_uHu
+from symclosestwannier.cw.cw_model import CWModel
+
+from conftest import EXAMPLES_DIR
+from test_symmetrization import KET_AMN
 
 
 # ==================================================
@@ -92,3 +100,29 @@ def test_needs_uHu():
     assert _needs_uHu(_flags(berry=True, berry_task="morb"), _Win())
     assert not _needs_uHu(_flags(gyrotropic=True), _Win())
     assert _needs_uHu(_flags(gyrotropic=True), _Win(eval_K=True))
+
+
+# ==================================================
+@pytest.mark.parametrize("seedname, atol", [("ch4_sl", 1e-6), ("graphene_pz", 0.03)])
+def test_postcw_uses_symmetrized_hamiltonian(multipie_model, make_case, seedname, atol):
+    """
+    postcw gives the symmetrized H(R) in the order of ket_amn to the responses.
+    ch4_sl: explicit ket_amn, in an order different from that of the SAMBs. graphene_pz: ket_amn = auto.
+    """
+    extra = (
+        "write_info_data = true\nuse_tb_approximation = true\nsymmetrization = true\n"
+        f"mp_outdir = ./{seedname}\nmp_seedname = {seedname}\nket_amn = {KET_AMN[seedname]}"
+    )
+    mpdir = multipie_model(os.path.join(EXAMPLES_DIR, seedname, f"{seedname}.py"), seedname)
+    workdir = make_case(seedname, extra=extra)
+    (workdir / seedname).mkdir()
+    shutil.copy(mpdir / seedname / f"{seedname}.pkl", workdir / seedname)
+
+    cw_creator(seedname)
+    _, data, samb_info = CWModel.read_info_data(f"{seedname}.hdf5")
+    res, _ = analyzer(seedname)
+
+    assert len(samb_info["ket"]) == len(data["Hr"][0])
+    Hr = np.array(data["Hr"])
+    np.testing.assert_allclose(res["HH_R"], Hr, rtol=0, atol=atol)
+    assert np.abs(res["HH_R"] - Hr).max() > 0  # not the Hamiltonian before the symmetrization

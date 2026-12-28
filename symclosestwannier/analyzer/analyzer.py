@@ -37,7 +37,7 @@ from symclosestwannier.util.message import (
     cw_end_output_msg,
 )
 
-from symclosestwannier.util.utility import sort_ket_matrix
+from symclosestwannier.util.utility import ket_samb_list, sort_ket_matrix
 from symclosestwannier.util.hr_utility import read_hr
 from symclosestwannier.util.exceptions import SymCWInputError
 
@@ -78,6 +78,7 @@ def _analyzer(seedname, indir):
     info, data, samb_info = CWModel.read_info_data(filename)
 
     cwi = CWInfo(indir, seedname, dic=info, postcw=True)
+    ket_amn = cwi.get("ket_amn")  # the list resolved by pw2cw, overwritten by "auto" of seedname.cwin below.
     cwi |= cwin | Win(indir, seedname)
     energy_range_defaults(cwi)
 
@@ -101,9 +102,10 @@ def _analyzer(seedname, indir):
     if cwi["symmetrization"]:
         if cw_model["Hr_sym"] is not None:
             Hr = np.array(cw_model["Hr_sym"], dtype=np.complex128)
-            ket_samb = samb_info["ket"]
-            ket_amn = cwi.get("ket_amn", ket_samb)
-            Hr = sort_ket_matrix(Hr, ket_samb, ket_amn)
+            # Hr_sym is in the ket order of the SAMBs, the other operators in that of ket_amn.
+            # (the model is loaded by CWInfo. seedname.hdf5 written by SymClosestWannier <= 2.1.8 has no samb_info["ket"].)
+            ket_samb = ket_samb_list(cwi._mm)
+            Hr = sort_ket_matrix(Hr, ket_samb, ket_amn or ket_samb)
 
     if cwi["hr_input"] != "":
         Hr, irvec, ndegen = read_hr(os.path.join(indir, cwi["hr_input"]), orb_dict=None, encoding="UTF-8")
