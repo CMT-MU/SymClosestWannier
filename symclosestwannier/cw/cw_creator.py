@@ -206,7 +206,7 @@ def _cw_creator(seedname, indir):
 
         if cwi["write_tb"]:
             # Hr_sym is in the ket order of the SAMBs, AA_R in that of ket_amn.
-            ket_samb = cwi._mm["full_matrix"]["ket"]
+            ket_samb = ket_samb_list(cwi._mm)
             ket_amn = cwi.get("ket_amn", ket_samb)
             AA_R = get_oper_R(position, cwi)
             AA_R = np.array([sort_ket_matrix(AA_R[a], ket_amn, ket_samb) for a in range(3)])
